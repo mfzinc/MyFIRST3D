@@ -13,17 +13,18 @@
         <a-camera position="0 1.6 4">
             <a-cursor></a-cursor>
         </a-camera>    
-
-
-        <a-light type="ambient" intensity="1"></a-light>
-        <!--Room-->
-        <a-plane id="floor" width="12" height="12" rotation="-90 0 0" position="0 0 0"></a-plane>
-        <a-plane width="12" height="12" rotation="90 0 0" position="0 12 0"></a-plane>
-
-        <a-plane width="12" height="12" rotation="0 0 0" position="0 6 -6" depth="0.2"></a-plane>
-        <a-plane width="12" height="12" rotation="0 180 0" position="0 6 6" depth="0.2"></a-plane>
-        <a-plane width="12" height="12" rotation="0 90 0" position="-6 6 0" depth="0.2"></a-plane>
-        <a-plane width="12" height="12" rotation="0 -90 0" position="6 6 0" depth="0.2"></a-plane>
+        <a-sky id="sky"></a-sky>
+        <a-light id="light" type="ambient" intensity="1"></a-light>
+        <!--Room--> 
+        <a-entity id="room">
+            <a-plane id="floor" width="12" height="12" rotation="-90 0 0" position="0 0 0"></a-plane>
+            <a-plane width="12" height="12" rotation="90 0 0" position="0 12 0"></a-plane>
+            
+            <a-plane width="12" height="12" rotation="0 0 0" position="0 6 -6" depth="0.2"></a-plane>
+            <a-plane width="12" height="12" rotation="0 180 0" position="0 6 6" depth="0.2"></a-plane>
+            <a-plane width="12" height="12" rotation="0 90 0" position="-6 6 0" depth="0.2"></a-plane>
+            <a-plane width="12" height="12" rotation="0 -90 0" position="6 6 0" depth="0.2"></a-plane>
+        </a-entity>
         
         <!--Button--->
         <a-cylinder id="btn" radius="1" height="1" position="0 0.5 -2" color="#ff0000" segments-radial="12"></a-cylinder>
