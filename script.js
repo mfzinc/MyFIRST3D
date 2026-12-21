@@ -2,18 +2,33 @@ const button = document.querySelector("#btn")
 const floor = document.querySelector("#floor")
 const light = document.querySelector("#light")
 const room = document.querySelector("#room")
+const text = document.querySelector("#text")
 
 //value
 const btn_on = "#00ff00"
+const btn_off = "#ff0000"
 const bright_light = "1.5"
 const dim_light = "0.1"
-//initial setup
-//button.setAttribute("color", "#1F344B")
-//room.setAttribute("color", "")
+const text_pos = "-3 2 -2"
+
+//initial
+const orgRoom =  room.getAttribute("color")
+const orgFloor =  floor.getAttribute("color")
+const orgLight = light.getAttribute("intensity")
+const orgTextPos = text.getAttribute("position")
+
+function resetRoom(){
+    room.setAttribute("color", orgRoom)
+    button.setAttribute("color", btn_off)
+    floor.setAttribute("color", orgFloor)
+    light.setAttribute("intensity", orgLight)
+    text.setAttribute("position", orgTextPos)
+}
 
 button.addEventListener("click", function() {
     const eventNumber = Math.floor(Math.random() * 5)
     const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0")
+    resetRoom()
     button.setAttribute("color", btn_on)
 
     if (eventNumber === 0){
@@ -21,27 +36,42 @@ button.addEventListener("click", function() {
         floor.setAttribute("color", randomColor)
         light.setAttribute("intensity", bright_light)
         button.setAttribute("color", btn_on)
+        text.setAttribute("value", "Party Mode")
+        text.setAttribute("position", text_pos)
+
     } else if (eventNumber ===1){
         //Night
         room.setAttribute("color", "#000000")
         light.setAttribute("intensity", dim_light)
         button.setAttribute("color", "#ff3333")
+        text.setAttribute("value", "Night Mode")
+        text.setAttribute("position", text_pos)
+
     } else if (eventNumber ===2){
         //Rainbow
         floor.setAttribute("color", randomColor)
         light.setAttribute("intensity", bright_light)
         button.setAttribute("color", randomColor)
+        text.setAttribute("value", "Rainbow Mode")
+        text.setAttribute("position", text_pos)
+
     } else if (eventNumber ===3){
         //Freeze
         room.setAttribute("color", "#ACBAEA")
         floor.setAttribute("color", "#A0AFF9")
         light.setAttribute("intensity", dim_light)
+        button.setAttribute("color", "#D6FFFA")
+        text.setAttribute("value", "Freeze Mode")
+        text.setAttribute("position", text_pos)
 
     } else{
         //Sunset
         room.setAttribute("color", "#FF6B6B")
         floor.setAttribute("color", "#FEC47F")
         light.setAttribute("intensity", bright_light)
+        button.setAttribute("color", "#FFCC33")
+        text.setAttribute("value", "Sunset Mode")
+        text.setAttribute("position", text_pos)
     
 
     }
