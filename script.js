@@ -1,12 +1,14 @@
 const button = document.querySelector('#btn')
 const clickSound = document.querySelector("#clickSound")
+const computerText = document.querySelector("#computerText")
+
 
 let isAnimating = false
 
 const orginalPosition = button.getAttribute("position")
 
 button.addEventListener("click", function(){
-
+    computerText.setAttribute("value", "WARNING: UNAUTHORIZED ACTIVATION DETECTED")
     if (isAnimating){
         return
     }
