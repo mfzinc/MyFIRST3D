@@ -19,11 +19,10 @@
             <audio id="clickSound" src="btnpress.mp3"></audio>
         </a-assets>
         <!-- camera -->
-        <a-entity position="0 1.6 5">
-            <a-camera id="camera">
-                <a-cursor raycaster="objects: .clickable"></a-cursor>
-            </a-camera>
-        </a-entity>
+        <a-camera id="camera" look-controls="pointerLockEnabled: true">
+            <a-entity cursor="rayOrigin: entity" raycaster="objects: .clickable" position="0 0 -1" geometry="primitive: ring; radiusInner:0.01; radiusOuter:0.02" material="color: white; shader: flat"></a-entity>
+        </a-camera>
+    
 
         <a-light type="ambient" color="#8295C4" intensity="0.35"></a-light>
         <a-light type="point" position="0 4 -2" color="#4778FF" intensity="1.5" distance="15"></a-light>
