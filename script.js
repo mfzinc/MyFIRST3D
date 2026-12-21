@@ -1,6 +1,7 @@
 const button = document.querySelector('#btn')
 const clickSound = document.querySelector("#clickSound")
 const computerText = document.querySelector("#computerText")
+const computerScreen = document.querySelector("#computerScreen")
 
 const orginalPosition = button.getAttribute("position")
 
@@ -21,6 +22,16 @@ button.addEventListener("click", function(){
         computerText.setAttribute("value", "PLEASE STOP PRESSING THAT")
     }else if(pressCount ===3){
         computerText.setAttribute("value", "I SAID STOPP!!!!!!")
+
+        //glitch
+        computerScreen.setAttribute("animation",{
+            property: "material.color",
+            from:"#071625",
+            to:"#FF0000",
+            dur: 100,
+            dir: "alternative",
+            loop: 6
+        })
     }else{
         computerText.setAttribute("value", "WHY ARE YOU LIKE THIS?!?!")
     }
