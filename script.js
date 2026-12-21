@@ -3,7 +3,8 @@ const floor = document.querySelector("#floor")
 const light = document.querySelector("#light")
 const walls = document.querySelectorAll(".wall")
 const text = document.querySelector("#text")
-const room = document.querySelector("#room")
+const door = document.querySelector("#door")
+const doorPivot = document.querySelector("#doorPivot")
 
 //value
 const btn_on = "#00ff00"
@@ -16,14 +17,14 @@ const text_pos = "-3 2 -2"
 const orgFloor =  floor.getAttribute("color")
 const orgLight = light.getAttribute("intensity")
 const orgTextPos = text.getAttribute("position")
-const orgWall = room.getAttribute("color")
-
+const orgWallColors = Array.from(walls, wall => wall.getAttribute("color"))
 //door
 let doorOpen = false
+let IsAnimating = false
 
 function resetRoom(){
-    walls.forEach(function(wall){
-        wall.setAttribute("color", orgWall)
+    walls.forEach(function(wall, index){
+        wall.setAttribute("color", orgWallColors[index])
     })
     button.setAttribute("color", btn_off)
     floor.setAttribute("color", orgFloor)
@@ -89,13 +90,23 @@ button.addEventListener("click", function() {
 })
 
 door.addEventListener("click", function(){
-    doorOpen = !doorOpen
     //! = not
-
+    if (IsAnimating === true){
+        return//stop
+    }
+    doorOpen = !doorOpen
+    IsAnimating = true
+    
     if (doorOpen){
+        doorPivot.setAttribute("animation", "property: rotation; to: 0 90 0; loop: false; dur: 1000; easing: easeInOutQuad")
         //door open
     }else{
+        doorPivot.setAttribute("animation", "property: rotation; to: 0 0 0; loop: false; dur: 1000; easing: easeInOutQuad")
         //door close
     }
 
+    setTimeout(function(){
+        IsAnimating = false
+    }, 1000)
 })
+
