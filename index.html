@@ -1,38 +1,51 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MyFIRST3D</title>
+
+    <title>DO NOT PRESS IT</title>
+
     <link rel="stylesheet" href="style.css">
+
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 </head>
+
 <body>
-    <a-scene>
+
+    <a-scene background="color: #050912" renderer="colorManagement: true; physicallyCorrectLights: true">
         <a-assets>
             <audio id="clickSound" src="btnpress.mp3"></audio>
         </a-assets>
-    <!--Enviroment-->
-        <a-camera id=camera position="0 1.6 4">
-            <a-cursor></a-cursor>
-        </a-camera>    
-        <a-sky id="sky"></a-sky>
-        <a-light id="light" type="ambient" intensity="1"></a-light>
-        <!--Room--> 
-        <a-plane id="floor" width="12" height="12" rotation="-90 0 0" position="0 0 0"></a-plane>
-        <a-plane class="wall" width="12" height="12" rotation="90 0 0" position="0 12 0"></a-plane>
-        <a-plane class="wall" width="12" height="12" rotation="0 0 0" position="0 6 -6" depth="0.2"></a-plane>
-        <a-plane class="wall" width="12" height="12" rotation="0 180 0" position="0 6 6" depth="0.2"></a-plane>
-        <a-plane class="wall" width="12" height="12" rotation="0 90 0" position="-6 6 0" depth="0.2"></a-plane>
-        <a-plane class="wall" width="12" height="12" rotation="0 -90 0" position="6 6 0" depth="0.2"></a-plane>
-        
-        <!--Button--->
-        <a-cylinder id="btn" radius="1" height="1" position="0 0.5 -2" color="#ff0000" segments-radial="12"></a-cylinder>
-        <a-cylinder radius="1.5" height="0.5" position="0 0.25 -2" color="#1F344B"></a-cylinder>
-        <a-text id="text" value="DO NOT PRESS IT" position="-4.5 2 -2" scale="5 5 5"></a-text>
+        <!-- camera -->
+        <a-entity position="0 1.6 5">
+            <a-camera id="camera">
+                <a-cursor raycaster="objects: .clickable"></a-cursor>
+            </a-camera>
+        </a-entity>
 
+        <a-light type="ambient" color="#8295C4" intensity="0.35"></a-light>
+        <a-light type="point" position="0 4 -2" color="#4778FF" intensity="1.5" distance="15"></a-light>
+
+        <a-sky color="#050912"></a-sky>
+
+        <!-- wall -->
+        <a-box position="0 -0.15 0" width="12" height="0.3" depth="14" color="#182332"></a-box>
+        <a-box position="0 3 -7" width="12" height="6" depth="0.3" color="#202D40"></a-box>
+        <a-box position="-6 3 0" width="0.3" height="6" depth="14" color="#172436"></a-box>
+        <a-box position="6 3 0" width="0.3" height="6" depth="14" color="#172436"></a-box>
+        <a-box position="0 6.15 0"width="12" height="0.3" depth="14" color="#111B2A"></a-box>
+
+        <!-- button -->
+        <a-cylinder position="0 0.2 -2" radius="1.2" height="0.4" color="#263B52"></a-cylinder>
+        <a-cylinder id="btn" class="clickable" position="0 0.55 -2" radius="0.7" height="0.35" color="#FF2020" emissive="#770000" emissive-intensity="0.5"> </a-cylinder>
+
+        <a-text value="DO NOT PRESS IT" position="0 2.5 -6.7" scale="5 5 5" color="#FF4444" align="center"></a-text>
 
     </a-scene>
+
     <script src="script.js"></script>
+
 </body>
 </html>
