@@ -9,6 +9,9 @@
 </head>
 <body>
     <a-scene>
+        <a-assets>
+            <audio id="clickSound" src="btnpress.mp3"></audio>
+        </a-assets>
     <!--Enviroment-->
         <a-camera id=camera position="0 1.6 4">
             <a-cursor></a-cursor>
@@ -28,10 +31,7 @@
         <a-cylinder radius="1.5" height="0.5" position="0 0.25 -2" color="#1F344B"></a-cylinder>
         <a-text id="text" value="DO NOT PRESS IT" position="-4.5 2 -2" scale="5 5 5"></a-text>
 
-        <!--Door-->
-        <a-entity id="doorPivot" position="0 0 0">
-            <a-box id ="door" position="0.5 1 0" width="1" height="2" depth="0.1" color="#8B4513"></a-box>
-        </a-entity>
+
     </a-scene>
     <script src="script.js"></script>
 </body>
