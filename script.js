@@ -5,6 +5,7 @@ const walls = document.querySelectorAll(".wall")
 const text = document.querySelector("#text")
 const door = document.querySelector("#door")
 const doorPivot = document.querySelector("#doorPivot")
+const camera = document.querySelector("#camera")
 
 //value
 const btn_on = "#00ff00"
@@ -21,6 +22,19 @@ const orgWallColors = Array.from(walls, wall => wall.getAttribute("color"))
 //door
 let doorOpen = false
 let IsAnimating = false
+
+//pos
+setInterval(function(){
+    const playerPos = camera.object3D.position
+    const doorPos = doorPivot.object3D.position
+    const distance = playerPos.distanceTo(doorPos)
+    // console.log(distance)
+    if (distance<3){
+        console.log("Door ACTIVATED")
+    }
+
+}, 100)
+
 
 function resetRoom(){
     walls.forEach(function(wall, index){
@@ -109,4 +123,3 @@ door.addEventListener("click", function(){
         IsAnimating = false
     }, 1000)
 })
-
