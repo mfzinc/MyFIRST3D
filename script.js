@@ -2,6 +2,9 @@ const button = document.querySelector('#btn')
 const clickSound = document.querySelector("#clickSound")
 const computerText = document.querySelector("#computerText")
 const computerScreen = document.querySelector("#computerScreen")
+const secretDoor = document.querySelector("#secretDoor")
+const doorFrame = document.querySelector("#doorFrame")
+const doorPivot = document.querySelector("#doorPivot")
 
 const orginalPosition = button.getAttribute("position")
 
@@ -34,9 +37,15 @@ button.addEventListener("click", function(){
         })
     }else if(pressCount ===4){
         computerText.setAttribute("value", "WHY ARE YOU LIKE THIS?!?!")
-    }else{
+    }else if(pressCount ===5){
         computerText.setAttribute("value", "SySTEM ERROR!!! CONTROL LOST!")
         roomMalfunction()
+    }else if(pressCount ===6){
+        computerText.setAttribute("value", "WAITT...THAT DOOR WASNT THERE BEFORE.")
+        secretDoor.setAttribute("visible", true)
+        doorFrame.setAttribute("visible", true)
+    }else{
+        openSecretDoor()
     }
 
     //off light
@@ -89,4 +98,15 @@ function roomMalfunction(){
         }
     }, 150)
 
+}
+
+function openSecretDoor(){
+    computerText.setAttribute("value","OH NO... YOU FOUND THE EXIT.")
+    doorPivot.setAttribute("visible", true)
+    doorPivot.setAttribute("animation",{
+        property:"rotation",
+        to: "0 -70 0",
+        dur: 1800,
+        easing: "easeInOutQuad"
+    })
 }

@@ -31,7 +31,17 @@
 
         <a-sky color="#050912"></a-sky>
 
+        <!-- treasure room -->
+        <a-entity id="treasureRoom" visible="false">
+            <a-box position="0 0.05 12" width="12" height="0.2" depth="12" color="#49351A"></a-box>
+            
+        </a-entity>
 
+        <!-- secret door -->
+        <a-entity id="doorPivot" position="-1.25 0.25 6.75" visible="false">
+            <a-box id="secretDoor" position="1.25 2.25 0" rotation="0 180 0" width="2.5" height="4.5" depth="0.2" color="#101C2B" material="metalness: 0.8; roughness: 0.3" visible="false"></a-box>
+            <a-box id="doorFrame" position="0 2.5 6.62" rotation="0 180 0" width="2.7" height="4.7" depth="0.05" color="#00CCFF" material="emissive: #0077FF; emissive-intensity: 1" visible="false"></a-box>
+        </a-entity>
         <!-- computer screen -->
         <a-entity position="3 0 1" rotation="0 65 0">
             <a-plane id="computerScreen" position="0 2 -6.7" width="3" height="1.2" color="#071525" material="emissive: #003366"></a-plane>
