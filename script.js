@@ -19,21 +19,14 @@ const orgFloor =  floor.getAttribute("color")
 const orgLight = light.getAttribute("intensity")
 const orgTextPos = text.getAttribute("position")
 const orgWallColors = Array.from(walls, wall => wall.getAttribute("color"))
+const orgCameraRotation = camera.getAttribute("rotation")
+
 //door
 let doorOpen = false
 let IsAnimating = false
 
-//pos
-setInterval(function(){
-    const playerPos = camera.object3D.position
-    const doorPos = doorPivot.object3D.position
-    const distance = playerPos.distanceTo(doorPos)
-    // console.log(distance)
-    if (distance<3){
-        console.log("Door ACTIVATED")
-    }
-
-}, 100)
+//party
+let partyInterval = null
 
 
 function resetRoom(){
@@ -44,17 +37,31 @@ function resetRoom(){
     floor.setAttribute("color", orgFloor)
     light.setAttribute("intensity", orgLight)
     text.setAttribute("position", orgTextPos)
+    text.setAttribute("scale", "5 5 5")
+    camera.setAttribute("rotation", orgCameraRotation)
+    
+    doorOpen = false
+    doorPivot.setAttribute("animation", "property: rotation; to: 0 0 0; loop: false; dur: 1000; easing: easeInOutQuad")
+
+    if (partyInterval !== null){
+        clearInterval(partyInterval)
+        partyInterval = null
+    }
 }
 
 button.addEventListener("click", function() {
-    const eventNumber = Math.floor(Math.random() * 5)
+    const eventNumber = Math.floor(Math.random() * 8)
     const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0")
     resetRoom()
     button.setAttribute("color", btn_on)
 
     if (eventNumber === 0){
         //Party
-        floor.setAttribute("color", randomColor)
+        partyInterval = setInterval(function(){
+           const randomColor = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0")
+
+            floor.setAttribute("color", randomColor)
+        }, 300)
         light.setAttribute("intensity", bright_light)
         button.setAttribute("color", btn_on)
         text.setAttribute("value", "Party Mode")
@@ -88,7 +95,7 @@ button.addEventListener("click", function() {
         text.setAttribute("value", "Freeze Mode")
         text.setAttribute("position", text_pos)
 
-    } else{
+    } else if (eventNumber ===4){
         //Sunset
         walls.forEach(function(wall){
             wall.setAttribute("color", "#FF6B6B")
@@ -98,28 +105,20 @@ button.addEventListener("click", function() {
         button.setAttribute("color", "#FFCC33")
         text.setAttribute("value", "Sunset Mode")
         text.setAttribute("position", text_pos)
-    
 
-    }
-})
-
-door.addEventListener("click", function(){
-    //! = not
-    if (IsAnimating === true){
-        return//stop
-    }
-    doorOpen = !doorOpen
-    IsAnimating = true
-    
-    if (doorOpen){
+    } else if (eventNumber ===5){
+         // Secret Door
         doorPivot.setAttribute("animation", "property: rotation; to: 0 90 0; loop: false; dur: 1000; easing: easeInOutQuad")
-        //door open
-    }else{
-        doorPivot.setAttribute("animation", "property: rotation; to: 0 0 0; loop: false; dur: 1000; easing: easeInOutQuad")
-        //door close
-    }
+        doorOpen = true
 
-    setTimeout(function(){
-        IsAnimating = false
-    }, 1000)
+    } else if (eventNumber ===6){
+         //Nothing
+        text.setAttribute("value", "LOL. NOTHING HAPPEnED.")
+        text.setAttribute("position", text_pos)
+        text.setAttribute("scale", "2 2 2")
+    
+    } else {
+        //Chaos
+        camera.setAttribute("rotation", "0 0 25")
+    } 
 })
