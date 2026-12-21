@@ -24,8 +24,10 @@
         </a-camera>
     
 
-        <a-light type="ambient" color="#8295C4" intensity="0.35"></a-light>
-        <a-light type="point" position="0 4 -2" color="#4778FF" intensity="1.5" distance="15"></a-light>
+        <a-light id="ambientlight" type="ambient" color="#8295C4" intensity="0.35"></a-light>
+        <a-light id="mainlight" type="point" position="0 4 -2" color="#4778FF" intensity="1.5" distance="15"></a-light>
+        <a-light id="redlight" type="point" position="0 3 -2" color="#FF0000" intensity="0" distance="10"></a-light>
+
 
         <a-sky color="#050912"></a-sky>
 

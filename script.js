@@ -13,6 +13,11 @@ button.addEventListener("click", function(){
 
     isAnimating = true
 
+    //off light
+    document.querySelector("#ambientlight").setAttribute("light", "intensity", 0)
+    document.querySelector("#mainlight").setAttribute("light", "intensity", 0)
+    //warning light
+    document.querySelector("#redlight").setAttribute("light", "intensity", 2)
     clickSound.currentTime = 0
     clickSound.play()
 
