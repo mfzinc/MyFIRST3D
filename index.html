@@ -17,19 +17,21 @@
         <a-light id="light" type="ambient" intensity="1"></a-light>
         <!--Room--> 
         <a-plane id="floor" width="12" height="12" rotation="-90 0 0" position="0 0 0"></a-plane>
-        <a-entity id="room">
-            <a-plane width="12" height="12" rotation="90 0 0" position="0 12 0"></a-plane>
-            
-            <a-plane width="12" height="12" rotation="0 0 0" position="0 6 -6" depth="0.2"></a-plane>
-            <a-plane width="12" height="12" rotation="0 180 0" position="0 6 6" depth="0.2"></a-plane>
-            <a-plane width="12" height="12" rotation="0 90 0" position="-6 6 0" depth="0.2"></a-plane>
-            <a-plane width="12" height="12" rotation="0 -90 0" position="6 6 0" depth="0.2"></a-plane>
-        </a-entity>
+        <a-plane class="wall" id="room" width="12" height="12" rotation="90 0 0" position="0 12 0"></a-plane>
+        <a-plane class="wall" width="12" height="12" rotation="0 0 0" position="0 6 -6" depth="0.2"></a-plane>
+        <a-plane class="wall" width="12" height="12" rotation="0 180 0" position="0 6 6" depth="0.2"></a-plane>
+        <a-plane class="wall" width="12" height="12" rotation="0 90 0" position="-6 6 0" depth="0.2"></a-plane>
+        <a-plane class="wall" width="12" height="12" rotation="0 -90 0" position="6 6 0" depth="0.2"></a-plane>
         
         <!--Button--->
         <a-cylinder id="btn" radius="1" height="1" position="0 0.5 -2" color="#ff0000" segments-radial="12"></a-cylinder>
         <a-cylinder radius="1.5" height="0.5" position="0 0.25 -2" color="#1F344B"></a-cylinder>
         <a-text id="text" value="DO NOT PRESS IT" position="-4.5 2 -2" scale="5 5 5"></a-text>
+
+        <!--Door-->
+        <a-entity id="doorPivot" position="0 0 0">
+            <a-box id ="door" position="0.5 1 0" width="1" height="2" depth="0.1" color="#8B4513"></a-box>
+        </a-entity>
     </a-scene>
     <script src="script.js"></script>
 </body>

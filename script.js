@@ -1,8 +1,9 @@
 const button = document.querySelector("#btn")
 const floor = document.querySelector("#floor")
 const light = document.querySelector("#light")
-const room = document.querySelector("#room")
+const walls = document.querySelectorAll(".wall")
 const text = document.querySelector("#text")
+const room = document.querySelector("#room")
 
 //value
 const btn_on = "#00ff00"
@@ -12,13 +13,18 @@ const dim_light = "0.1"
 const text_pos = "-3 2 -2"
 
 //initial
-const orgRoom =  room.getAttribute("color")
 const orgFloor =  floor.getAttribute("color")
 const orgLight = light.getAttribute("intensity")
 const orgTextPos = text.getAttribute("position")
+const orgWall = room.getAttribute("color")
+
+//door
+let doorOpen = false
 
 function resetRoom(){
-    room.setAttribute("color", orgRoom)
+    walls.forEach(function(wall){
+        wall.setAttribute("color", orgWall)
+    })
     button.setAttribute("color", btn_off)
     floor.setAttribute("color", orgFloor)
     light.setAttribute("intensity", orgLight)
@@ -41,7 +47,9 @@ button.addEventListener("click", function() {
 
     } else if (eventNumber ===1){
         //Night
-        room.setAttribute("color", "#000000")
+        walls.forEach(function(wall){
+            wall.setAttribute("color", "#000000")
+        })
         light.setAttribute("intensity", dim_light)
         button.setAttribute("color", "#ff3333")
         text.setAttribute("value", "Night Mode")
@@ -57,8 +65,9 @@ button.addEventListener("click", function() {
 
     } else if (eventNumber ===3){
         //Freeze
-        room.setAttribute("color", "#ACBAEA")
-        floor.setAttribute("color", "#A0AFF9")
+        walls.forEach(function(wall){
+            wall.setAttribute("color", "#A0AFF9")
+        })
         light.setAttribute("intensity", dim_light)
         button.setAttribute("color", "#D6FFFA")
         text.setAttribute("value", "Freeze Mode")
@@ -66,7 +75,9 @@ button.addEventListener("click", function() {
 
     } else{
         //Sunset
-        room.setAttribute("color", "#FF6B6B")
+        walls.forEach(function(wall){
+            wall.setAttribute("color", "#FF6B6B")
+        })
         floor.setAttribute("color", "#FEC47F")
         light.setAttribute("intensity", bright_light)
         button.setAttribute("color", "#FFCC33")
@@ -75,4 +86,16 @@ button.addEventListener("click", function() {
     
 
     }
+})
+
+door.addEventListener("click", function(){
+    doorOpen = !doorOpen
+    //! = not
+
+    if (doorOpen){
+        //door open
+    }else{
+        //door close
+    }
+
 })
