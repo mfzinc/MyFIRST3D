@@ -2,18 +2,28 @@ const button = document.querySelector('#btn')
 const clickSound = document.querySelector("#clickSound")
 const computerText = document.querySelector("#computerText")
 
-
-let isAnimating = false
-
 const orginalPosition = button.getAttribute("position")
 
+let isAnimating = false
+let pressCount = 0
+
 button.addEventListener("click", function(){
-    computerText.setAttribute("value", "WARNING: UNAUTHORIZED ACTIVATION DETECTED")
     if (isAnimating){
         return
     }
 
     isAnimating = true
+    pressCount++
+
+    if (pressCount === 1){
+        computerText.setAttribute("value", "WARNING: UNAUTHORIZED ACTIVATION DETECTED")
+    }else if(pressCount === 2){
+        computerText.setAttribute("value", "PLEASE STOP PRESSING THAT")
+    }else if(pressCount ===3){
+        computerText.setAttribute("value", "I SAID STOPP!!!!!!")
+    }else{
+        computerText.setAttribute("value", "WHY ARE YOU LIKE THIS?!?!")
+    }
 
     //off light
     document.querySelector("#ambientlight").setAttribute("light", "intensity", 0)
