@@ -32,8 +32,11 @@ button.addEventListener("click", function(){
             dir: "alternative",
             loop: 6
         })
-    }else{
+    }else if(pressCount ===4){
         computerText.setAttribute("value", "WHY ARE YOU LIKE THIS?!?!")
+    }else{
+        computerText.setAttribute("value", "SySTEM ERROR!!! CONTROL LOST!")
+        roomMalfunction()
     }
 
     //off light
@@ -67,3 +70,23 @@ button.addEventListener("click", function(){
     }, 120)
 
 })
+
+function roomMalfunction(){
+    const mainlight = document.querySelector("#mainlight")
+    const redlight = document.querySelector("#redlight")
+    const ambientlight = document.querySelector("#ambientlight")
+    
+    let flickers = 0
+
+    const glitchInterval = setInterval(function(){
+        mainlight.setAttribute("light", "intensity", Math.random() * 2)
+        redlight.setAttribute("light", "intensity", Math.random() * 3)
+        ambientlight.setAttribute("light", "intensity", Math.random())
+
+        flickers++
+        if(flickers >= 12){
+            clearInterval(glitchInterval)
+        }
+    }, 150)
+
+}
