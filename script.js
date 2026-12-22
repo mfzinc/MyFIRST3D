@@ -3,8 +3,6 @@ const clickSound = document.querySelector("#clickSound")
 const computerText = document.querySelector("#computerText")
 const computerScreen = document.querySelector("#computerScreen")
 const secretDoor = document.querySelector("#secretDoor")
-const doorFrame = document.querySelector("#doorFrame")
-const doorPivot = document.querySelector("#doorPivot")
 
 const orginalPosition = button.getAttribute("position")
 
@@ -41,11 +39,9 @@ button.addEventListener("click", function(){
         computerText.setAttribute("value", "SySTEM ERROR!!! CONTROL LOST!")
         roomMalfunction()
     }else if(pressCount ===6){
-        computerText.setAttribute("value", "WAITT...THAT DOOR WASNT THERE BEFORE.")
-        secretDoor.setAttribute("visible", true)
-        doorFrame.setAttribute("visible", true)
+        spawnbutton()
     }else{
-        openSecretDoor()
+        return
     }
 
     //off light
@@ -100,13 +96,17 @@ function roomMalfunction(){
 
 }
 
-function openSecretDoor(){
-    computerText.setAttribute("value","OH NO... YOU FOUND THE EXIT.")
-    doorPivot.setAttribute("visible", true)
-    doorPivot.setAttribute("animation",{
-        property:"rotation",
-        to: "0 -70 0",
-        dur: 1800,
-        easing: "easeInOutQuad"
-    })
+function spawnbutton(){
+    for (let i = 0; i < 150; i++){
+        const newbutton = button.cloneNode(true);
+
+        newbutton.removeAttribute("id");
+
+        const x = Math.random() * 10-5;
+        const z = Math.random() * 12-6;
+
+        newbutton.setAttribute("position", `${x} 0.55 ${z}`);
+
+        document.querySelector("a-scene").appendChild(newbutton);
+    }
 }
